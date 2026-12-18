@@ -39,7 +39,7 @@ nav:
     - Codebase Structure: contributing/codebase.md
     - Development Workflows: contributing/workflows.md
     - Code Standards: contributing/standards.md
-    - Things Not to Do: contributing/things-not-to-do.md
+    - Tips for a Smooth Review: contributing/tips-for-review.md
     - Testing: contributing/testing.md
     - Commit Messages: contributing/commits.md
     - Pull Requests & Review: contributing/pull-requests.md
@@ -47,8 +47,6 @@ nav:
   - CI/CD:
     - Overview: ci-cd/index.md
     - Workflows & Triggers: ci-cd/workflows.md
-    - Validation (ECT & BFB): ci-cd/validation.md
-    - GPU & Profiling: ci-cd/gpu.md
     - Containers & Configuration: ci-cd/containers.md
     - Extending CI: ci-cd/extending.md
 
@@ -159,6 +157,9 @@ plugins:
       redirect_maps:
         'nhug/index.md': 'https://nhug.readthedocs.io/en/latest/'
         'CONTRIBUTING.md': 'contributing/index.md'
+        'contributing/things-not-to-do.md': 'contributing/tips-for-review.md'
+        'ci-cd/validation.md': 'contributing/testing.md'
+        'ci-cd/gpu.md': 'ci-cd/index.md'
 
 # ------------------------------------
 # -- configuration - extras

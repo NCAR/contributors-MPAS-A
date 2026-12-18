@@ -22,7 +22,8 @@ to merged PR.
   optimization, GPU acceleration.
 - [Code Standards](standards.md) — Fortran conventions, FORD docstrings,
   formatting.
-- [Things Not to Do](things-not-to-do.md) — common patterns to avoid.
+- [Tips for a Smooth Review](tips-for-review.md) — habits that make PRs
+  easier to review.
 - [Testing](testing.md) — test types and what to add for new code.
 - [Commit Messages](commits.md) — what to write in `git log`.
 
@@ -33,6 +34,5 @@ to merged PR.
 
 ## CI/CD
 
-For what runs in CI, validation strategy, and how to extend it, see the
-[CI/CD section](../ci-cd/index.md). CI itself lives in
-[NCAR/MPAS-Model-CI](https://github.com/NCAR/MPAS-Model-CI).
+For what CI checks on each PR and how to extend it, see the
+[CI/CD section](../ci-cd/index.md).

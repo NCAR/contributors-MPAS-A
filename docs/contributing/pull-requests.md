@@ -26,8 +26,8 @@ What this PR changes, in 2–3 sentences.
 Closes #NNN
 ```
 
-If you add namelist or output changes, please mention the new group/option
-names and their defaults — downstream users search for exactly these.
+If you add namelist or output changes, list the new group/option names
+and their defaults; downstream users search for exactly these.
 
 ## Reviewing
 
@@ -41,13 +41,15 @@ When you review, look at:
 - **Documentation** — public interfaces have FORD docstrings; namelist
   additions are reflected in the User's Guide PR or issue.
 
-Specific comments are the most helpful: quote the line and propose a change.
-Reserve "blocking" for correctness and test gaps, and label style nits as nits.
+Specific comments are the most helpful: quote the line and suggest a
+change. Keep "blocking" for correctness and test gaps, and label style
+nits as nits so the author knows what is optional.
 
 ## After review
 
-Please respond to each comment, either with a code change or a short
-explanation of why the existing approach works. Keep fix commits visible
-rather than squashing review feedback into one "address comments" commit.
-**Avoid force-pushing** unless you're rebasing onto a moved `develop`, and
-leave a note if you do.
+Reply to each comment, either with a code change or a short explanation
+of why the existing approach works. Push review fixes as separate,
+descriptive commits rather than one "address comments" commit, so
+reviewers can see what changed since their last look. Force-push only
+when rebasing onto a moved `develop`, and leave a note on the PR when
+you do.

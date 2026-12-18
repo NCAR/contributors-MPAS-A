@@ -1,23 +1,23 @@
 # Commit Messages
 
-The commit message is the only durable record of *why* a change exists.
-The diff shows what changed; the message explains everything else.
+The diff shows what changed; the commit message is where you record why.
+It stays with the code long after the PR discussion is forgotten.
 
-Treat the first ~80 characters as if they'll appear in `git log --oneline`
-forever. Use searchable terms in there, things like module or routine names,
-compiler/version when relevant, kind of change, etc.
+The first ~80 characters show up in `git log --oneline`, so make them
+searchable: module or routine names, the compiler and version when
+relevant, and the kind of change.
 
 Start the subject line with a prefix that says what kind of change it is:
 `debug:` for a bug fix, `optimize:` for a performance or memory improvement,
-`feature:` for new functionality, or another label that fits. This answers the
-"what did you actually do?" question up front and makes `git log --oneline`
-easy to scan.
+`feature:` for new functionality, or another label that fits. Readers can
+then tell what a commit does at a glance, and `git log --oneline` is easy
+to scan.
 
 The body should answer:
 
 - What was the original problem or requirement?
-- What did you actually do? Is this an optimization or a new feature or a debug?
-- What testing did you perform so that you're confident it's correct?
+- What did you do? Is this an optimization, a new feature or a bug fix?
+- What testing did you do to be confident it's correct?
 - What's the measurable impact, based on your testing? (memory saved, speedup, test that now passes)
 
 ## Example
@@ -38,8 +38,11 @@ Validated on the same case: memory now flat, and output passes a
 bit-for-bit comparison against the baseline.
 ```
 
-## Things not to do
+## A few more tips
 
-- Commit messages that just say "Fix bug"
-- Unrelated changes in one commit
-- Authorship comments inside the code (`! Modified by ABC on …`) — git tracks that
+- Give every commit a message that describes it; "Fix bug" leaves the
+  reader guessing which bug.
+- Keep unrelated changes in separate commits, so each one can be
+  reviewed, reverted or cherry-picked on its own.
+- Leave authorship to git rather than adding comments like
+  `! Modified by ABC on …` in the code.
