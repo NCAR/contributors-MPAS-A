@@ -20,8 +20,9 @@ writing code. Mirror existing patterns: new physics schemes follow the
 existing ones in `core_atmosphere/physics/`; new diagnostics live under
 `diagnostics/`.
 
-Default namelist values should preserve current behavior. Adding a field
-to the default `output` stream needs justification.
+Default namelist values should preserve current behavior. If you add a
+field to the default `output` stream, explain in the PR why it belongs
+there, since it makes every user's history files larger.
 
 User-facing changes need an update to the
 [User's Guide](https://www2.mmm.ucar.edu/projects/mpas/site/documentation/users_guide.html);
@@ -30,16 +31,17 @@ covered in [Testing](testing.md).
 
 ## Bug fixes
 
-Note the compiler and version in the commit message if it's compiler-specific.
-How did you find it? When fixing, try to make the smallest change that works
-and submit it as a stand-alone PR.
+If the bug is compiler-specific, note the compiler and version in the
+commit message, along with how you found it. The smallest change that
+fixes the bug, in a stand-alone PR, is the easiest to review and to
+backport.
 
 ## Optimization
 
 Profile first. Establish a baseline (runtime, memory, scaling on a
 representative case), optimize one axis at a time, and measure after each
-change. Verify correctness with ECT or BFB —
-[Validation](../ci-cd/validation.md).
+change. Check correctness with a bit-for-bit comparison or ECT; see
+[Testing](testing.md).
 
 ## GPU acceleration (OpenACC)
 

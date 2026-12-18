@@ -1,8 +1,8 @@
 # Testing
 
-Did you test your changes? Please at least include the test in your commit/PR documentation, and try to contribute the test if possible.
-
-Please report the tests you ran in the PR.
+Please test your changes and describe the tests in your commit messages
+and PR, so reviewers can see how you know the change is correct. If the
+test could be useful to others, consider contributing it too.
 
 ## Test types
 
@@ -10,25 +10,30 @@ Please report the tests you ran in the PR.
 |------|--------------|---------|
 | **Unit** | Tests one subroutine or module | Operators, kernels, utilities |
 | **Integration** | Runs a small case end-to-end | Anything touching the time loop or namelist |
-| **ECT** | Statistical consistency across a perturbed ensemble | Science-neutral changes |
-| **BFB** | Bit-for-bit comparison between configurations | I/O paths, MPI decomposition, refactors that must be exactly equivalent |
+| **BFB** | Bit-for-bit comparison between two runs | I/O paths, MPI decomposition, refactors that must be exactly equivalent |
+| **ECT** | Statistical consistency across a perturbed ensemble | Science-neutral changes that are not bit-for-bit |
 | **Performance** | Wall-clock and scaling | Optimization PRs |
 
-See [Validation (ECT & BFB)](../ci-cd/validation.md) for what those checks
-actually compare.
+## Bit-for-bit (BFB) comparison
 
-## Unit tests
+Run the same case with and without your change (same mesh, namelist, MPI
+ranks and compiler flags) and compare the output. Identical files pass
+with `cmp`; if they differ only in metadata such as timestamps, compare
+the variable data instead (for example with `ncdump` or a short Python
+script). If the results are not bit-for-bit, say so in the PR and
+explain why.
 
-[pFUnit](https://github.com/Goddard-Fortran-Ecosystem/pFUnit) tests live
-under `tests/unit/` in
-[MPAS-Model-CI](https://github.com/NCAR/MPAS-Model-CI), run via
-`unit-tests.yml` across GCC 12/13/14. Follow existing tests like
-`test_spline_interpolation.pf` for style.
+## Ensemble Consistency Test (ECT)
 
-## Automated testing (MPAS-Model-CI)
+Some changes, such as compiler optimizations or GPU ports, change results
+at round-off level and can't be bit-for-bit. ECT checks whether such a
+change stays within the spread of an ensemble of runs with tiny initial
+perturbations. See [PyCECT](https://github.com/NCAR/PyCECT) and
+Price-Broncucia et al. (2025),
+[doi:10.5194/gmd-18-2349-2025](https://doi.org/10.5194/gmd-18-2349-2025).
 
-Automated testing is being developed in
-[**NCAR/MPAS-Model-CI**](https://github.com/NCAR/MPAS-Model-CI), a **GitHub
-fork** of [**MPAS-Dev/MPAS-Model**](https://github.com/MPAS-Dev/MPAS-Model)
-where workflows, containers, and test assets live separately from the
-upstream model tree. Documentation for it is being updated.
+## Automated testing
+
+Every PR to `develop` is built with several compilers; see
+[CI/CD](../ci-cd/index.md). The CI builds the code but does not run the
+model, so the tests above are still up to you.

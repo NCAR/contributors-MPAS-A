@@ -38,7 +38,7 @@ appropriate than GitHub issues.
 - [MPAS-Atmosphere Support Forum](http://forum.mmm.ucar.edu/)
 - [FORD documentation generator](https://github.com/Fortran-FOSS-Programmers/ford/wiki)
 - [Modern Fortran resources](https://fortran-lang.org/)
-- [PyCECT](https://github.com/NCAR/PyCECT) — ensemble consistency tool used by CI
+- [PyCECT](https://github.com/NCAR/PyCECT) — ensemble consistency testing
 
 ## Code of Conduct
 

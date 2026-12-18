@@ -13,8 +13,7 @@ The guide is organized into two sections, accessible from the sidebar:
 
 - **Contributing** — getting set up, codebase layout, conventions, testing,
   commits, and pull requests.
-- **CI/CD** — what runs in CI, how validation works, and how to extend it.
-  CI itself lives in [NCAR/MPAS-Model-CI](https://github.com/NCAR/MPAS-Model-CI).
+- **CI/CD** — the build checks that run on each PR, and how to extend them.
 
 ## Latest release: v8.4.0
 
